@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f8efe3">
+<title>Theories of Beauty — for you</title>
+<style>
+:root{--cream:#fbf2e5;--paper:#fffaf2;--ink:#5c463a;--soft:#c98283;--rose:#e7aaa5;--sage:#aeb9a0;--gold:#d8b477}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden}button{font:inherit;cursor:pointer}
+#app{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#fbf2e5,#f8eadc)}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.petal{position:absolute;width:13px;height:8px;border-radius:100% 0 100% 0;background:#e9b1b0aa;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(560deg)}}
+#flowers{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.flower{position:absolute;filter:drop-shadow(0 8px 8px #6d4b3610);animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg) translateY(-5px)}}
+.blossom{position:relative;width:70px;height:70px}.p{position:absolute;width:30px;height:42px;border-radius:70% 30% 70% 30%;background:linear-gradient(145deg,#fff,#eab2ae);left:20px;top:4px;transform-origin:15px 31px}.p:nth-child(1){transform:rotate(0)}.p:nth-child(2){transform:rotate(72deg)}.p:nth-child(3){transform:rotate(144deg)}.p:nth-child(4){transform:rotate(216deg)}.p:nth-child(5){transform:rotate(288deg)}.center{position:absolute;width:19px;height:19px;border-radius:50%;background:#dfb66f;left:26px;top:27px}
+#intro{position:fixed;inset:0;z-index:100;background:#f9efe3;display:grid;place-items:center;transition:1s ease}
+#intro.open{opacity:0;pointer-events:none}
+.introFlowers{position:absolute;inset:0}.introCard{position:relative;width:min(90vw,560px);text-align:center;padding:55px 30px 45px;background:#fff9f0ee;border:1px solid #d8bfa555;box-shadow:0 25px 80px #76523b22;border-radius:8px;transform:translateY(20px);animation:rise 1s .2s forwards;opacity:0}
+@keyframes rise{to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:.34em;color:#ad7773}.introCard h1{font-size:clamp(42px,10vw,78px);line-height:.88;font-weight:400;margin:18px 0 8px}.script{font-style:italic;color:#d28e91}.introCard p{line-height:1.8;color:#7a6256}
+.envelope{width:210px;height:135px;margin:30px auto 18px;position:relative;display:block;padding:0;border:0;outline:0;cursor:pointer;filter:drop-shadow(0 15px 12px #76523b24);background:transparent;-webkit-appearance:none;appearance:none;touch-action:manipulation}.envBack{position:absolute;inset:0;background:#eac2b4;border-radius:6px}.envFront{position:absolute;inset:auto 0 0;height:88px;background:#f3d7ca;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}.flap{position:absolute;inset:0 0 auto;height:86px;background:#f6ddd2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}.seal{position:absolute;z-index:2;left:50%;top:65px;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#d78d8e;color:#fff;display:grid;place-items:center;font-size:17px;transition:.6s}.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0;transform:translateX(-50%) scale(.3)}
+.hint{font-size:9px;letter-spacing:.2em;color:#aa8b7b}.envelope:focus-visible{outline:2px solid #d58f91;outline-offset:6px}.envelope:active{transform:scale(.97)}.scrollCue{position:absolute;bottom:24px;font-size:9px;letter-spacing:.25em;color:#9d8173}
+#site{position:relative;z-index:2;opacity:0;transition:1s}.ready #site{opacity:1}
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;padding:70px 20px 90px}
+.paper{position:relative;max-width:760px;width:100%;background:#fffaf2e8;padding:55px 35px;text-align:center;border:1px solid #cdb49c55;box-shadow:0 25px 70px #6f4f3818}
+.paper:before,.paper:after{content:"";position:absolute;inset:8px;border:1px solid #cdb49c2a;pointer-events:none}.paper:after{inset:auto 18px 15px;height:1px;background:#d7bda544}
+.hero h2{font-size:clamp(40px,9vw,82px);line-height:.9;font-weight:400;margin:10px 0}.hero .lead{font-size:17px;line-height:1.9;max-width:570px;margin:25px auto;color:#755d50}.rose{color:#d58f91}.btn{touch-action:manipulation;-webkit-user-select:none;user-select:none;border:1px solid #c99591;background:#d99b99;color:#fff;border-radius:999px;padding:12px 22px;letter-spacing:.08em;font-size:11px}.btn.light{background:transparent;color:#9b6e6b}
+section.content{padding:100px 18px;position:relative}.sectionHead{text-align:center;max-width:680px;margin:auto}.sectionHead .num{font-size:10px;letter-spacing:.3em;color:#b18a79}.sectionHead h3{font-size:clamp(34px,7vw,60px);font-weight:400;margin:13px 0}.sectionHead p{line-height:1.8;color:#7d6659}
+.theories{max-width:1100px;margin:50px auto;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.theory{min-height:300px;padding:22px 16px;background:#fff9f0;border:1px solid #cdb49c66;position:relative;transition:.4s;cursor:pointer}.theory:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 20px 35px #74523b16}.theory:nth-child(even){margin-top:24px;transform:rotate(1deg)}.theory:nth-child(even):hover{transform:translateY(-10px) rotate(1deg)}.theory .index{font-size:10px;color:#b18a79}.theory h4{font-size:24px;font-weight:400;margin:30px 0 12px}.theory p{font-size:12px;line-height:1.7;color:#7c675a}.theory .flowerMini{font-size:25px;margin-top:22px}.answer{margin-top:16px;color:#c88485;font-size:10px;letter-spacing:.1em}
+.divider{height:130px;position:relative;display:grid;place-items:center;color:#9c7c6d;text-align:center}.divider:before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:1px dashed #c6a99266}.divider span{position:relative;background:var(--cream);padding:12px 20px;font-size:12px;font-style:italic}
+.modal{position:fixed;inset:0;z-index:80;background:#4c362a77;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:.4s}.modal.show{opacity:1;pointer-events:auto}.modalCard{width:min(92vw,650px);max-height:86vh;overflow:auto;background:#fffaf2;padding:35px 28px;box-shadow:0 30px 80px #3d281f44;position:relative}.close{position:absolute;right:15px;top:13px;border:0;background:#f1ddd2;color:#7c5d52;width:34px;height:34px;border-radius:50%}.modalCard h4{font-size:38px;font-weight:400;margin:15px 0}.modalCard p{line-height:1.9;color:#725b4e}.reveal{color:#d08d8d;font-style:italic}
+.final{min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(circle at center,#fff9f0,#f4ddd4)}.finalBox{max-width:760px}.final h3{font-size:clamp(50px,12vw,100px);line-height:.8;font-weight:400;margin:18px 0}.final h3 span{color:#d58f91;font-style:italic}.final p{font-size:17px;line-height:1.9;color:#735c50}.photoFrame{width:min(70vw,320px);aspect-ratio:4/5;margin:35px auto;border:10px solid #fff9f0;box-shadow:0 20px 50px #6e4c3b30;background:#ead8cc;overflow:hidden}.photoFrame img{width:100%;height:100%;object-fit:cover}.photoFrame .placeholder{height:100%;display:grid;place-items:center;color:#9a7b6c;padding:25px;font-style:italic}
+.music{position:fixed;right:16px;top:16px;z-index:95;width:44px;height:44px;border-radius:50%;background:#fffaf0cc;border:1px solid #b9948266;color:#8b6659;box-shadow:0 8px 20px #5c3c2c16}.music.playing{animation:pulse 1.3s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #d89b9922}}
+footer{text-align:center;padding:30px;font-size:10px;letter-spacing:.18em;color:#a68a7d}
+@media(max-width:850px){.theories{grid-template-columns:repeat(2,1fr);max-width:680px}.theory:nth-child(even){margin-top:0}.theory:last-child{grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center}}
+@media(max-width:520px){.paper{padding:40px 20px}.theories{grid-template-columns:1fr}.theory:last-child{grid-column:auto;max-width:none}.theory:nth-child(even){transform:rotate(1deg)}section.content{padding:80px 16px}.final h3{font-size:65px}}
+
+/* === BULLETPROOF CSS-ONLY ENVELOPE OPENING === */
+.envelopeToggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.envelope{z-index:10}
+.envelopeToggle:checked ~ #intro{opacity:0;pointer-events:none}
+.envelopeToggle:checked ~ #intro .flap{transform:rotateX(180deg)}
+.envelopeToggle:checked ~ #intro .seal{opacity:0;transform:translateX(-50%) scale(.3)}
+.envelopeToggle:checked ~ #site{opacity:1}
+.envelopeToggle:checked ~ #intro .introCard{animation:envelopeCardExit .95s forwards}
+@keyframes envelopeCardExit{to{transform:translateY(-8px) scale(.98);opacity:0}}
+.envelope:focus-visible{outline:2px solid #d58f91;outline-offset:6px}
+.envelope:active{transform:scale(.97)}
+
+
+.theory{display:block;width:100%;font:inherit;color:inherit;text-align:left;appearance:none;-webkit-appearance:none;border-radius:0}
+.theory:focus-visible{outline:2px solid #d58f91;outline-offset:4px}
+.theory:active{transform:translateY(-3px) scale(.99)!important}
+.modal{z-index:200}
+.modalCard{position:relative;z-index:201}
+
+
+/* === V6 INTERACTION FIX === */
+#site{position:relative;z-index:30}
+.hero,.content,.final,footer{position:relative;z-index:31}
+.btn{position:relative;z-index:40;pointer-events:auto;touch-action:manipulation}
+.paper,.sectionHead{position:relative;z-index:32}
+#flowers,#petals{pointer-events:none!important}
+
+</style>
+</head>
+<body>
+<div id="app">
+<input class="envelopeToggle" id="envelopeToggle" type="checkbox">
+<div id="petals"></div>
+<div id="flowers"></div>
+
+<div id="intro">
+  <div class="introFlowers" id="introFlowers"></div>
+  <div class="introCard">
+    <div class="eyebrow">A LITTLE JOURNEY ABOUT BEAUTY</div>
+    <h1>For <span class="script">you.</span></h1>
+    <p>Katanya, keindahan bisa dijelaskan dengan banyak cara.</p>
+    <label class="envelope" id="envelope" for="envelopeToggle" aria-label="Buka amplop">
+      <span class="envBack"></span><span class="flap"></span><span class="envFront"></span><span class="seal">♡</span>
+    </label>
+    <div class="hint">TAP THE ENVELOPE</div>
+  </div>
+  <div class="scrollCue">made with a little love · ARFA</div>
+</div>
+
+<div id="site">
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫</button>
+<header class="hero">
+  <div class="paper">
+    <div class="eyebrow">CHAPTER ONE · A QUESTION</div>
+    <h2>Apa sebenarnya<br><span class="rose">yang disebut indah?</span></h2>
+    <p class="lead">Mungkin pertanyaannya sederhana. Tapi jawabannya bisa berubah tergantung siapa yang melihat, siapa yang merasa, dan siapa yang membuat sesuatu terasa berarti.</p>
+    <button class="btn js-scroll" type="button" data-target="theories">MARI CARI TAHU ↓</button>
+  </div>
+</header>
+
+<section class="content" id="theories">
+  <div class="sectionHead">
+    <div class="num">CHAPTER TWO · FIVE WAYS OF SEEING</div>
+    <h3>Beberapa Teori<br><span class="rose">Tentang Keindahan</span></h3>
+    <p>Ada banyak teori. Ada banyak jawaban. Aku coba kumpulkan beberapa yang paling menarik—barangkali salah satunya bisa menjelaskan kenapa setiap kali melihatmu, aku selalu berhenti sebentar.</p>
+  </div>
+  <div class="theories">
+    <button class="theory" type="button" onclick="showTheory(0)"><div class="index">01</div><h4>Filosofis</h4><p>Keindahan sebagai harmoni, kebaikan, dan sesuatu yang membuat dunia terasa lebih utuh.</p><div class="flowerMini">✿</div><div class="answer">BACA TEORI →</div></button>
+    <button class="theory" type="button" onclick="showTheory(1)"><div class="index">02</div><h4>Psikologis</h4><p>Keindahan lahir dari rasa: nyaman, bahagia, familiar, dan sesuatu yang membuat hati tertarik.</p><div class="flowerMini">❀</div><div class="answer">BACA TEORI →</div></button>
+    <button class="theory" type="button" onclick="showTheory(2)"><div class="index">03</div><h4>Biologis</h4><p>Otak manusia peka terhadap keseimbangan, proporsi, warna, pola, dan ekspresi yang sehat.</p><div class="flowerMini">✽</div><div class="answer">BACA TEORI →</div></button>
+    <button class="theory" type="button" onclick="showTheory(3)"><div class="index">04</div><h4>Seni</h4><p>Keindahan adalah ekspresi yang mampu menggerakkan sesuatu di dalam diri orang yang melihatnya.</p><div class="flowerMini">❁</div><div class="answer">BACA TEORI →</div></button>
+    <button class="theory" type="button" onclick="showTheory(4)"><div class="index">05</div><h4>Personal</h4><p>Keindahan adalah ketika satu sosok membuat hal biasa terasa punya cerita.</p><div class="flowerMini">🌷</div><div class="answer">BACA TEORI →</div></button>
+  </div>
+</section>
+
+<div class="divider"><span>dan setelah semua teori dicoba...</span></div>
+
+<section class="content" style="padding-top:50px">
+  <div class="sectionHead">
+    <div class="num">CHAPTER THREE · THE LIMIT OF THEORY</div>
+    <h3>Masih belum cukup.</h3>
+    <p>Karena ternyata, semua definisi di atas hanya menjelaskan sebagian kecil dari apa yang aku rasakan.</p>
+    <button class="btn js-scroll" type="button" data-target="final">LIHAT JAWABANNYA ↓</button>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="finalBox">
+    <div class="eyebrow">THE ANSWER · 01</div>
+    <h3>Semua jalan<br>bermuara pada <span>kamu.</span></h3>
+    <div class="photoFrame"><img src="assets/photos/photo-01.jpg" alt="foto kamu" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="placeholder" style="display:none">Taruh foto dia sebagai<br><b>assets/photos/photo-01.jpg</b></div></div>
+    <p>Kalau filosofi bicara tentang harmoni,<br>psikologi bicara tentang rasa,<br>biologi bicara tentang mata,<br>dan seni bicara tentang hati—</p>
+    <p><b>mungkin kamu adalah alasan kenapa semuanya terasa masuk akal.</b></p>
+    <p class="reveal">Buatku, cantik bukan cuma tentang bagaimana kamu terlihat.<br>Itu tentang bagaimana kehadiranmu membuat dunia kecilku terasa lebih baik.</p>
+    <br><button class="btn js-final-letter" type="button">SATU KALIMAT TERAKHIR ♡</button>
+  </div>
+</section>
+<footer>ARFA · MADE FOR ONE PARTICULAR PERSON</footer>
+</div>
+
+<div class="modal" id="theoryModal" onclick="if(event.target===this)closeTheory()">
+ <div class="modalCard"><button class="close" onclick="closeTheory()">×</button><div class="eyebrow" id="modalNo"></div><h4 id="modalTitle"></h4><p id="modalBody"></p><p class="reveal" id="modalReveal"></p><button class="btn" onclick="closeTheory()">KEMBALI KE BUKU</button></div>
+</div>
+<div class="modal" id="finalLetter" onclick="if(event.target===this)this.classList.remove('show')">
+ <div class="modalCard"><button class="close" onclick="this.closest('.modal').classList.remove('show')">×</button><div class="eyebrow">THE THING I REALLY WANTED TO SAY</div><h4>Untuk kamu.</h4><p>Terima kasih sudah menjadi seseorang yang begitu indah untuk dikenal, bukan hanya untuk dilihat.</p><p>Kalau suatu hari kamu lupa betapa berharganya dirimu, semoga halaman kecil ini mengingatkanmu bahwa setidaknya ada satu orang yang melihatmu lebih dari sekadar “cantik”.</p><p class="reveal">Aku melihat kamu. Aku menghargai kamu. Dan aku sayang kamu.</p><p style="text-align:right">— ARFA ♡</p></div>
+</div>
+
+<script>
+
+function safeScroll(target){
+  const el=document.getElementById(target);
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.addEventListener("click",function(e){
+  const btn=e.target.closest(".js-scroll");
+  if(btn){
+    e.preventDefault();
+    e.stopPropagation();
+    safeScroll(btn.dataset.target);
+    return;
+  }
+  const letter=e.target.closest(".js-final-letter");
+  if(letter){
+    e.preventDefault();
+    document.getElementById("finalLetter").classList.add("show");
+    return;
+  }
+},true);
+document.addEventListener("pointerup",function(e){
+  const btn=e.target.closest(".js-scroll");
+  if(btn){
+    e.preventDefault();
+    safeScroll(btn.dataset.target);
+  }
+},{passive:false});
+
+const theories=[
+["01 · FILOSOFIS","Keindahan sering dikaitkan dengan harmoni: sesuatu yang terasa selaras, baik, dan punya keseimbangan. Ia bukan hanya soal bentuk, tetapi juga tentang kualitas yang membuat kita ingin mendekat.","Dan anehnya, setiap kali aku memikirkan kata “selaras”, pikiranku selalu menemukan satu nama: kamu."],
+["02 · PSIKOLOGIS","Kita bisa menganggap sesuatu indah karena ia membuat kita merasa nyaman, aman, bahagia, atau punya hubungan emosional tertentu dengan kita.","Mungkin itu sebabnya senyummu terasa lebih indah daripada senyum siapa pun—karena di dalamnya ada rasa yang sudah terlanjur aku simpan."],
+["03 · BIOLOGIS","Mata manusia secara alami tertarik pada pola, keseimbangan, warna, proporsi, dan ekspresi. Secara sederhana, otak kita memang mencari sesuatu yang terasa menyenangkan untuk dilihat.","Tapi teori ini punya satu masalah: ia tidak menjelaskan kenapa aku bisa tetap menganggapmu cantik bahkan ketika kamu merasa sedang tidak cantik sama sekali."],
+["04 · SENI","Dalam seni, sesuatu disebut indah ketika ia mampu menyampaikan perasaan. Sebuah warna, lagu, foto, atau wajah bisa menjadi berarti karena ia membuat seseorang merasakan sesuatu.","Dan kamu? Kamu seperti karya yang tidak perlu selesai untuk tetap membuatku ingin melihatnya lagi."],
+["05 · PERSONAL","Ada keindahan yang tidak bisa diukur oleh teori apa pun. Ia lahir karena seseorang punya tempat khusus di hati kita.","Jadi mungkin jawabannya memang sesederhana ini: kamu cantik karena kamu adalah kamu. Dan karena aku jatuh cinta pada orang yang itu."]
+];
+
+function showTheory(i){
+  const t=theories[i];
+  if(!t)return;
+  const no=document.getElementById("modalNo");
+  const title=document.getElementById("modalTitle");
+  const body=document.getElementById("modalBody");
+  const reveal=document.getElementById("modalReveal");
+  const modal=document.getElementById("theoryModal");
+  no.textContent=t[0];
+  title.textContent=t[0].split("· ")[1];
+  body.textContent=t[1];
+  reveal.textContent=t[2];
+  modal.classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeTheory(){
+  const modal=document.getElementById("theoryModal");
+  modal.classList.remove("show");
+  document.body.style.overflow="";
+}
+
+document.addEventListener("pointerup",function(e){
+  const card=e.target.closest(".theory");
+  if(!card)return;
+  const all=[...document.querySelectorAll(".theory")];
+  const i=all.indexOf(card);
+  if(i>=0)showTheory(i);
+},{passive:true});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeTheory();}
+});
+function petal(){const p=document.createElement("i");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.animationDuration=(5+Math.random()*6)+"s";p.style.opacity=.3+Math.random()*.6;p.style.transform=`rotate(${Math.random()*360}deg)`;$("#petals").appendChild(p);setTimeout(()=>p.remove(),12000)}
+setInterval(petal,500);for(let i=0;i<16;i++)setTimeout(petal,i*120)
+function makeFlowers(target,n){for(let i=0;i<n;i++){const f=document.createElement("div");f.className="flower";f.style.left=Math.random()*100+"%";f.style.top=Math.random()*95+"%";f.style.opacity=.35+Math.random()*.55;f.style.transform=`scale(${.35+Math.random()*.9}) rotate(${Math.random()*30-15}deg)`;f.style.animationDelay=(-Math.random()*5)+"s";f.innerHTML='<div class="blossom"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="center"></i></div>';document.getElementById(target).appendChild(f)}}
+makeFlowers("introFlowers",34);makeFlowers("flowers",24);
+// Envelope opening is CSS-only via #envelopeToggle for maximum touch/browser reliability.
+let audio=null,playing=false;
+function toggleMusic(){if(!audio){audio=new Audio("assets/music/lagu-kita.mp3");audio.loop=true}if(playing){audio.pause();playing=false;$("#musicBtn").classList.remove("playing")}else{audio.play().then(()=>{playing=true;$("#musicBtn").classList.add("playing")}).catch(()=>alert("Tambahkan assets/music/lagu-kita.mp3 dulu."))}}
+</script>
+</body>
+</html>
